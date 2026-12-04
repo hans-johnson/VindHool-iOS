@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "www/index.html"
+      - "capacitor.config.json"
       - "android/**"
       - "package.json"
       - "package-lock.json"

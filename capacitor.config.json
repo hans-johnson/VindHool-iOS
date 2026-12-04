@@ -3,7 +3,8 @@
   "appName": "VindHool",
   "webDir": "www",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "url": "https://vinhool.phanthool.workers.dev/?k=ak_3f8c2b9e7d1a4c6f"
   },
   "android": {
     "allowMixedContent": false,
