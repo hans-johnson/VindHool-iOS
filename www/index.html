@@ -6964,8 +6964,10 @@ function lineRows(f, lineId, nr) {
       if (!(v.lineId === lineId || String(v.lineNr) === String(nr))) continue;
       if (!v.latlon) continue;
       if (v.coarse && v.pointId) {
-        const seqAll = new Set([...lineSeqOf(lineId, 0), ...lineSeqOf(lineId, 1)].map(String));
-        if (seqAll.size && !seqAll.has(String(v.pointId))) continue;
+        const seqNames = new Set([...lineSeqOf(lineId, 0), ...lineSeqOf(lineId, 1)]
+          .map((sid) => stopName(sid)).filter(Boolean));
+        const pn = stopName(v.pointId);
+        if (seqNames.size && (!pn || !seqNames.has(pn))) continue;
       }
       const k = String(v.id || v.no);
       if (!best.has(k)) best.set(k, {
