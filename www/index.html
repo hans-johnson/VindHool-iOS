@@ -6466,7 +6466,7 @@ function stibVehicles(feed) {
       const pid = String(v.pointId || '');
       const c = stopLatLon(pid) || stopLatLon(pid.replace(/^0+/, ''));
       out.push({
-        id: 'stib:' + r.lineid + ':' + (v.directionId || '') + ':' + pid + ':' + (v.distanceFromPoint ?? '') + ':' + out.length, no: '', lineId: r.lineid, lineNr: String(r.lineid), latlon: c, pointId: pid, nextId: pid,
+        no: '', lineId: r.lineid, lineNr: String(r.lineid), latlon: c, pointId: pid,
         dest: '', distanceFromPoint: v.distanceFromPoint, coarse: true, realGps: false,
       });
     }
@@ -6962,12 +6962,7 @@ function lineRows(f, lineId, nr) {
     const best = new Map();
     for (const v of f.vehicles) {
       if (!(v.lineId === lineId || String(v.lineNr) === String(nr))) continue;
-      if (!v.latlon) continue;
-      if (v.coarse && v.pointId) {
-        const seqAll = new Set([...lineSeqOf(lineId, 0), ...lineSeqOf(lineId, 1)].map(String));
-        if (seqAll.size && !seqAll.has(String(v.pointId))) continue;
-      }
-      const k = String(v.id || v.no);
+      const k = String(v.no);
       if (!best.has(k)) best.set(k, {
         no: v.no, lineId, lineNr: v.lineNr || nr, dest: v.dest || '',
         nextName: v.nextName || (v.coarse ? (stopName(v.pointId) || '未知站点') : ''), nextTime: v.ts || 0,
